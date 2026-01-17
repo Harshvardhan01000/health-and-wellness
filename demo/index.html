@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellnessHub - Personalized Wellness. Expert Care. AI-Powered Support.</title>
+    <meta name="description" content="Transform your health with expert guidance, AI-powered wellness assistance, and personalized care plans.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar" data-testid="main-navigation">
+        <div class="nav-container">
+            <div class="nav-brand" data-testid="brand-logo">
+                <i class="fas fa-leaf"></i>
+                <span>WellnessHub</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" data-testid="nav-home">Home</a></li>
+                <li><a href="#wellness-tips" data-testid="nav-wellness">Wellness Tips</a></li>
+                <li><a href="#ai-assistant" data-testid="nav-ai">AI Assistant</a></li>
+                <li><a href="#consultation" data-testid="nav-consultation">Book Expert</a></li>
+                <li><a href="#products" data-testid="nav-products">Products</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-secondary" data-testid="login-btn" onclick="showAuthModal('login')">Login</button>
+                <button class="btn-primary" data-testid="signup-btn" onclick="showAuthModal('signup')">Sign Up</button>
+            </div>
+            <div class="hamburger" id="hamburger" data-testid="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section" data-testid="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-testid="hero-title">Personalized Wellness. Expert Care. AI-Powered Support.</h1>
+                <p class="hero-subtitle" data-testid="hero-subtitle">Transform your health journey with expert guidance, personalized wellness plans, and 24/7 AI assistance tailored to your unique needs.</p>
+                <div class="hero-ctas">
+                    <button class="btn-primary btn-large" data-testid="cta-primary" onclick="scrollToSection('wellness-tips')">
+                        Get Free Wellness Tips
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-outline btn-large" data-testid="cta-secondary" onclick="scrollToSection('ai-assistant')">
+                        Talk to AI Assistant
+                        <i class="fas fa-comments"></i>
+                    </button>
+                </div>
+                <div class="trust-indicators" data-testid="trust-indicators">
+                    <div class="trust-item">
+                        <i class="fas fa-shield-check"></i>
+                        <span>Expert-Backed</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure & Private</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-brain"></i>
+                        <span>AI-Powered</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card floating">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Health Monitoring</h3>
+                    <p>Track your wellness journey</p>
+                </div>
+                <div class="hero-card floating" style="animation-delay: 0.2s;">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Nutrition Plans</h3>
+                    <p>Personalized meal guidance</p>
+                </div>
+                <div class="hero-card floating" style="animation-delay: 0.4s;">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Fitness Programs</h3>
+                    <p>Custom workout routines</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wellness Tips Section -->
+    <section id="wellness-tips" class="wellness-section" data-testid="wellness-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Free Wellness Content</h2>
+                <p class="section-subtitle">Expert-backed tips to transform your health naturally</p>
+            </div>
+            
+            <div class="category-tabs" data-testid="category-tabs">
+                <button class="tab-btn active" data-category="all" data-testid="tab-all">All</button>
+                <button class="tab-btn" data-category="nutrition" data-testid="tab-nutrition">Nutrition</button>
+                <button class="tab-btn" data-category="fitness" data-testid="tab-fitness">Fitness</button>
+                <button class="tab-btn" data-category="mental" data-testid="tab-mental">Mental Wellness</button>
+            </div>
+
+            <div class="wellness-grid" data-testid="wellness-grid">
+                <article class="wellness-card" data-category="nutrition" data-testid="wellness-card-1">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80" alt="Healthy nutrition">
+                        <span class="card-badge">Nutrition</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>10 Superfoods to Boost Your Immunity</h3>
+                        <p>Discover natural foods that strengthen your immune system and promote overall wellness.</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                            <span><i class="far fa-heart"></i> 1.2k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wellness-card" data-category="fitness" data-testid="wellness-card-2">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" alt="Fitness workout">
+                        <span class="card-badge">Fitness</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>15-Minute Home Workout for Busy Professionals</h3>
+                        <p>Effective exercises that fit into your schedule, no equipment needed.</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 7 min read</span>
+                            <span><i class="far fa-heart"></i> 2.4k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wellness-card" data-category="mental" data-testid="wellness-card-3">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Mental wellness">
+                        <span class="card-badge">Mental Wellness</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mindfulness Techniques to Reduce Daily Stress</h3>
+                        <p>Simple practices to calm your mind and improve emotional well-being.</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 6 min read</span>
+                            <span><i class="far fa-heart"></i> 3.1k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wellness-card" data-category="nutrition" data-testid="wellness-card-4">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&q=80" alt="Healthy eating">
+                        <span class="card-badge">Nutrition</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Understanding Macros: A Beginner's Guide</h3>
+                        <p>Learn how proteins, carbs, and fats work together for optimal health.</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 8 min read</span>
+                            <span><i class="far fa-heart"></i> 890</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wellness-card" data-category="fitness" data-testid="wellness-card-5">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80" alt="Yoga practice">
+                        <span class="card-badge">Fitness</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Yoga Poses for Better Sleep Quality</h3>
+                        <p>Evening stretches and poses to help you unwind and rest deeply.</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                            <span><i class="far fa-heart"></i> 1.8k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wellness-card" data-category="mental" data-testid="wellness-card-6">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800&q=80" alt="Mental health">
+                        <span class="card-badge">Mental Wellness</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Building Resilience in Challenging Times</h3>
+                        <p>Strategies to develop mental strength and emotional flexibility.</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 9 min read</span>
+                            <span><i class="far fa-heart"></i> 2.7k</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="ai-assistant" class="ai-section" data-testid="ai-assistant-section">
+        <div class="container">
+            <div class="ai-content">
+                <div class="ai-info">
+                    <span class="badge-new" data-testid="ai-badge">v2.0 Launch</span>
+                    <h2 class="section-title">Your 24/7 AI Wellness Companion</h2>
+                    <p class="section-description">Get instant, personalized wellness guidance powered by advanced AI. Your virtual health assistant understands your unique needs and adapts to your lifestyle.</p>
+                    
+                    <div class="ai-features">
+                        <div class="feature-item" data-testid="ai-feature-1">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <h4>Personalized Plans</h4>
+                                <p>Tailored wellness strategies based on your goals and preferences</p>
+                            </div>
+                        </div>
+                        <div class="feature-item" data-testid="ai-feature-2">
+                            <i class="fas fa-bell"></i>
+                            <div>
+                                <h4>Smart Reminders</h4>
+                                <p>Never miss a meal, workout, or wellness activity</p>
+                            </div>
+                        </div>
+                        <div class="feature-item" data-testid="ai-feature-3">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Lifestyle Tracking</h4>
+                                <p>Monitor progress and get insights on your wellness journey</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pricing-teaser" data-testid="pricing-teaser">
+                        <div class="pricing-blur">
+                            <p>Premium Feature</p>
+                            <h3>Unlock AI Assistant</h3>
+                            <button class="btn-primary" data-testid="unlock-ai-btn" onclick="showAuthModal('signup')">
+                                Start Free Trial
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-chat-preview" data-testid="ai-chat-preview">
+                    <div class="chat-window">
+                        <div class="chat-header">
+                            <div class="chat-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <h4>WellnessAI</h4>
+                                <span class="status-online">Online</span>
+                            </div>
+                        </div>
+                        <div class="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    Hello! I'm your AI wellness companion. How can I help you today?
+                                </div>
+                            </div>
+                            <div class="message user-message">
+                                <div class="message-content">
+                                    I want to improve my sleep quality
+                                </div>
+                            </div>
+                            <div class="message bot-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    I'd be happy to help! Based on your profile, I recommend:
+                                    <ul>
+                                        <li>Evening yoga routine (15 mins)</li>
+                                        <li>Reduce screen time 1 hour before bed</li>
+                                        <li>Try chamomile tea or magnesium supplements</li>
+                                    </ul>
+                                    Would you like a detailed sleep optimization plan?
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-locked">
+                            <i class="fas fa-lock"></i>
+                            <span>Unlock AI Assistant to continue chatting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section id="consultation" class="consultation-section" data-testid="consultation-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Book a Session with Our Experts</h2>
+                <p class="section-subtitle">Connect with certified professionals for personalized guidance</p>
+            </div>
+
+            <div class="filter-chips" data-testid="filter-chips">
+                <button class="chip active" data-filter="all" data-testid="filter-all">All Experts</button>
+                <button class="chip" data-filter="nutritionist" data-testid="filter-nutritionist">Nutritionist</button>
+                <button class="chip" data-filter="fitness" data-testid="filter-fitness">Fitness Coach</button>
+                <button class="chip" data-filter="mental" data-testid="filter-mental">Mental Health</button>
+            </div>
+
+            <div class="experts-grid" data-testid="experts-grid">
+                <div class="expert-card" data-category="nutritionist" data-testid="expert-card-1">
+                    <div class="expert-image">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Priya Sharma">
+                        <span class="expert-badge">Top Rated</span>
+                    </div>
+                    <div class="expert-info">
+                        <h3>Dr. Priya Sharma</h3>
+                        <p class="expert-specialty">Clinical Nutritionist</p>
+                        <div class="expert-credentials">
+                            <span><i class="fas fa-graduation-cap"></i> PhD, 12+ years</span>
+                        </div>
+                        <div class="expert-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (234 reviews)</span>
+                        </div>
+                        <div class="expert-tags">
+                            <span>Weight Management</span>
+                            <span>Diabetes Care</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="book-expert-1" onclick="openBookingModal('Dr. Priya Sharma')">
+                            Book Session - ₹1,200
+                        </button>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="fitness" data-testid="expert-card-2">
+                    <div class="expert-image">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Rahul Mehta">
+                    </div>
+                    <div class="expert-info">
+                        <h3>Rahul Mehta</h3>
+                        <p class="expert-specialty">Certified Fitness Coach</p>
+                        <div class="expert-credentials">
+                            <span><i class="fas fa-certificate"></i> ACE Certified, 8+ years</span>
+                        </div>
+                        <div class="expert-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8 (189 reviews)</span>
+                        </div>
+                        <div class="expert-tags">
+                            <span>Strength Training</span>
+                            <span>HIIT</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="book-expert-2" onclick="openBookingModal('Rahul Mehta')">
+                            Book Session - ₹900
+                        </button>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="mental" data-testid="expert-card-3">
+                    <div class="expert-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Dr. Anjali Desai">
+                        <span class="expert-badge">Verified</span>
+                    </div>
+                    <div class="expert-info">
+                        <h3>Dr. Anjali Desai</h3>
+                        <p class="expert-specialty">Clinical Psychologist</p>
+                        <div class="expert-credentials">
+                            <span><i class="fas fa-graduation-cap"></i> M.Phil, 10+ years</span>
+                        </div>
+                        <div class="expert-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (312 reviews)</span>
+                        </div>
+                        <div class="expert-tags">
+                            <span>Anxiety</span>
+                            <span>Stress Management</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="book-expert-3" onclick="openBookingModal('Dr. Anjali Desai')">
+                            Book Session - ₹1,500
+                        </button>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="nutritionist" data-testid="expert-card-4">
+                    <div class="expert-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Sneha Kapoor">
+                    </div>
+                    <div class="expert-info">
+                        <h3>Sneha Kapoor</h3>
+                        <p class="expert-specialty">Sports Nutritionist</p>
+                        <div class="expert-credentials">
+                            <span><i class="fas fa-certificate"></i> RD, 6+ years</span>
+                        </div>
+                        <div class="expert-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (145 reviews)</span>
+                        </div>
+                        <div class="expert-tags">
+                            <span>Athletic Performance</span>
+                            <span>Meal Planning</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="book-expert-4" onclick="openBookingModal('Sneha Kapoor')">
+                            Book Session - ₹1,000
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section" data-testid="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Doctor-Recommended Wellness Products</h2>
+                <p class="section-subtitle">Curated products to support your health journey</p>
+            </div>
+
+            <div class="products-grid" data-testid="products-grid">
+                <div class="product-card" data-testid="product-card-1">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=500&q=80" alt="Omega-3 Supplements">
+                        <span class="product-tag doctor">Doctor Recommended</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Premium Omega-3 Fish Oil</h3>
+                        <p class="product-benefit">Supports heart health, brain function, and reduces inflammation</p>
+                        <div class="product-meta">
+                            <div class="product-price">
+                                <span class="price-current">₹899</span>
+                                <span class="price-original">₹1,299</span>
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i> 4.6 (523)
+                            </div>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-truck"></i>
+                            <span>Free delivery across India</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="buy-product-1">
+                            View Product
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-testid="product-card-2">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=500&q=80" alt="Yoga Mat">
+                        <span class="product-tag bestseller">Best Seller</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Eco-Friendly Yoga Mat</h3>
+                        <p class="product-benefit">Non-slip, sustainable materials for safe and comfortable practice</p>
+                        <div class="product-meta">
+                            <div class="product-price">
+                                <span class="price-current">₹1,499</span>
+                                <span class="price-original">₹2,199</span>
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i> 4.8 (892)
+                            </div>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-truck"></i>
+                            <span>Free delivery across India</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="buy-product-2">
+                            View Product
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-testid="product-card-3">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&q=80" alt="Protein Powder">
+                        <span class="product-tag doctor">Doctor Recommended</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Plant-Based Protein Powder</h3>
+                        <p class="product-benefit">Complete amino acid profile for muscle recovery and energy</p>
+                        <div class="product-meta">
+                            <div class="product-price">
+                                <span class="price-current">₹1,799</span>
+                                <span class="price-original">₹2,499</span>
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i> 4.7 (634)
+                            </div>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-truck"></i>
+                            <span>Free delivery across India</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="buy-product-3">
+                            View Product
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-testid="product-card-4">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?w=500&q=80" alt="Resistance Bands">
+                        <span class="product-tag bestseller">Best Seller</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Resistance Bands Set</h3>
+                        <p class="product-benefit">5-piece set for full-body workouts at home or gym</p>
+                        <div class="product-meta">
+                            <div class="product-price">
+                                <span class="price-current">₹699</span>
+                                <span class="price-original">₹1,199</span>
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i> 4.5 (421)
+                            </div>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-truck"></i>
+                            <span>Free delivery across India</span>
+                        </div>
+                        <button class="btn-primary btn-block" data-testid="buy-product-4">
+                            View Product
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Assistance Section -->
+    <section id="personal-assistance" class="assistance-section" data-testid="assistance-section">
+        <div class="container">
+            <div class="assistance-content">
+                <div class="assistance-info">
+                    <h2 class="section-title">Dedicated Personal Wellness Assistant</h2>
+                    <p class="section-description">Get a real human wellness coordinator who understands your goals and helps you navigate your entire wellness journey.</p>
+                    
+                    <div class="assistance-features">
+                        <div class="assistance-feature" data-testid="assistance-feature-1">
+                            <i class="fas fa-user-friends"></i>
+                            <div>
+                                <h4>1-on-1 Personal Support</h4>
+                                <p>Your dedicated coordinator manages appointments, tracks progress, and provides ongoing motivation</p>
+                            </div>
+                        </div>
+                        <div class="assistance-feature" data-testid="assistance-feature-2">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h4>Seamless Coordination</h4>
+                                <p>We handle scheduling with experts, follow-ups, and ensure you stay on track</p>
+                            </div>
+                        </div>
+                        <div class="assistance-feature" data-testid="assistance-feature-3">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <div>
+                                <h4>Transparent Pricing</h4>
+                                <p>Our coordinators earn a small commission on services - no hidden fees, just genuine support</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transparency-note" data-testid="transparency-note">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h4>How It Works</h4>
+                            <p>Your personal assistant receives a nominal commission when you book services through them. This ensures they're motivated to provide the best recommendations for your wellness journey while keeping our service accessible to everyone.</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-large" data-testid="get-assistant-btn" onclick="showAuthModal('signup')">
+                        Get Your Personal Assistant
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="assistance-visual">
+                    <div class="assistance-card">
+                        <div class="assistant-profile">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt="Wellness Assistant">
+                            <div class="assistant-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Verified Assistant</span>
+                            </div>
+                        </div>
+                        <h4>Meet Your Coordinator</h4>
+                        <p>Experienced wellness professionals ready to guide your journey</p>
+                        <div class="assistant-stats">
+                            <div class="stat">
+                                <strong>500+</strong>
+                                <span>Clients Helped</span>
+                            </div>
+                            <div class="stat">
+                                <strong>4.9/5</strong>
+                                <span>Satisfaction</span>
+                            </div>
+                            <div class="stat">
+                                <strong>24/7</strong>
+                                <span>Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="testimonials-section" data-testid="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Trusted by Thousands</h2>
+                <p class="section-subtitle">Real stories from our wellness community</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-testid="testimonial-1">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Lost 15kg in 4 months with personalized nutrition plans from Dr. Priya. The AI assistant kept me accountable every day!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Arjun Patel">
+                        <div>
+                            <strong>Arjun Patel</strong>
+                            <span>Software Engineer, Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-testid="testimonial-2">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The mental health support changed my life. Dr. Anjali helped me manage work stress and anxiety. Forever grateful!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Meera Krishnan">
+                        <div>
+                            <strong>Meera Krishnan</strong>
+                            <span>Teacher, Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-testid="testimonial-3">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"My personal wellness assistant coordinated everything seamlessly. Best investment in my health journey!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Vikram Singh">
+                        <div>
+                            <strong>Vikram Singh</strong>
+                            <span>Entrepreneur, Delhi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-metrics" data-testid="success-metrics">
+                <div class="metric">
+                    <i class="fas fa-users"></i>
+                    <strong>50,000+</strong>
+                    <span>Active Users</span>
+                </div>
+                <div class="metric">
+                    <i class="fas fa-heartbeat"></i>
+                    <strong>1M+</strong>
+                    <span>Wellness Goals Achieved</span>
+                </div>
+                <div class="metric">
+                    <i class="fas fa-star"></i>
+                    <strong>4.8/5</strong>
+                    <span>Average Rating</span>
+                </div>
+                <div class="metric">
+                    <i class="fas fa-user-md"></i>
+                    <strong>200+</strong>
+                    <span>Certified Experts</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-brand">
+                        <i class="fas fa-leaf"></i>
+                        <span>WellnessHub</span>
+                    </div>
+                    <p>Your trusted partner for holistic health and wellness. Expert-backed guidance, AI-powered support, and personalized care.</p>
+                    <div class="social-links">
+                        <a href="#" data-testid="social-facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" data-testid="social-twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" data-testid="social-instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" data-testid="social-linkedin"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Wellness Content</h4>
+                    <ul>
+                        <li><a href="#wellness-tips">Nutrition Tips</a></li>
+                        <li><a href="#wellness-tips">Fitness Guides</a></li>
+                        <li><a href="#wellness-tips">Mental Wellness</a></li>
+                        <li><a href="#wellness-tips">Sleep Health</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#ai-assistant">AI Assistant</a></li>
+                        <li><a href="#consultation">Book Experts</a></li>
+                        <li><a href="#products">Wellness Products</a></li>
+                        <li><a href="#personal-assistance">Personal Assistant</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Stay Updated</h4>
+                    <p>Get weekly wellness tips and exclusive offers</p>
+                    <form class="newsletter-form" data-testid="newsletter-form">
+                        <input type="email" placeholder="Your email" data-testid="newsletter-input">
+                        <button type="submit" class="btn-primary" data-testid="newsletter-submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 WellnessHub. All rights reserved. Made with <i class="fas fa-heart"></i> for your wellness journey.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal" data-testid="auth-modal">
+        <div class="modal-overlay" onclick="closeAuthModal()"></div>
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeAuthModal()" data-testid="close-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')" data-testid="tab-login">Login</button>
+                <button class="auth-tab" data-tab="signup" onclick="switchAuthTab('signup')" data-testid="tab-signup">Sign Up</button>
+            </div>
+
+            <div id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <p>Continue your wellness journey</p>
+                
+                <form data-testid="login-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" data-testid="login-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" data-testid="login-password">
+                    </div>
+                    <div class="form-footer">
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block" data-testid="login-submit">
+                        Login
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-buttons">
+                        <button class="btn-social" data-testid="google-login">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="btn-social" data-testid="facebook-login">
+                            <i class="fab fa-facebook"></i>
+                            Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="signupForm" class="auth-form">
+                <h2>Start Your Journey</h2>
+                <p>Join thousands improving their wellness</p>
+                
+                <form data-testid="signup-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" data-testid="signup-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" data-testid="signup-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" data-testid="signup-password">
+                    </div>
+                    <div class="form-footer">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>I agree to <a href="#" class="link">Terms</a> and <a href="#" class="link">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block" data-testid="signup-submit">
+                        Create Account
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="social-login">
+                    <p>Or sign up with</p>
+                    <div class="social-buttons">
+                        <button class="btn-social" data-testid="google-signup">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="btn-social" data-testid="facebook-signup">
+                            <i class="fab fa-facebook"></i>
+                            Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal" data-testid="booking-modal">
+        <div class="modal-overlay" onclick="closeBookingModal()"></div>
+        <div class="modal-content booking-modal">
+            <button class="modal-close" onclick="closeBookingModal()" data-testid="close-booking-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2>Book Session with <span id="expertName"></span></h2>
+            <p>Choose your preferred date and time</p>
+
+            <form class="booking-form" data-testid="booking-form">
+                <div class="form-group">
+                    <label>Select Date</label>
+                    <input type="date" data-testid="booking-date">
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Time</label>
+                    <div class="time-slots" data-testid="time-slots">
+                        <button type="button" class="time-slot" data-testid="time-slot-1">09:00 AM</button>
+                        <button type="button" class="time-slot" data-testid="time-slot-2">10:00 AM</button>
+                        <button type="button" class="time-slot" data-testid="time-slot-3">11:00 AM</button>
+                        <button type="button" class="time-slot" data-testid="time-slot-4">02:00 PM</button>
+                        <button type="button" class="time-slot" data-testid="time-slot-5">03:00 PM</button>
+                        <button type="button" class="time-slot" data-testid="time-slot-6">04:00 PM</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Session Type</label>
+                    <select data-testid="session-type">
+                        <option>Video Consultation</option>
+                        <option>In-Person</option>
+                        <option>Phone Call</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Notes (Optional)</label>
+                    <textarea placeholder="Share any specific concerns or goals..." data-testid="booking-notes"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block" data-testid="confirm-booking">
+                    Confirm Booking
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
